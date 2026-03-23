@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini Mart Manager</title>
+    <meta
+      name="description"
+      content="Cute 2D convenience store manager simulator with staffing, hiring, bills, and automatic workers."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">MM</div>
+          <div>
+            <h1>Mini Mart Manager</h1>
+            <p id="brand-tagline">Run the cutest little 24-hour convenience store in town.</p>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <article class="pill-card">
+            <span id="money-label">Money</span>
+            <strong id="money-display">$0</strong>
+          </article>
+          <article class="pill-card">
+            <span id="date-label">Date</span>
+            <strong id="date-display">-</strong>
+          </article>
+          <article class="pill-card">
+            <span id="time-label">Time</span>
+            <strong id="time-display">-</strong>
+            <small id="time-note">10x real time</small>
+          </article>
+          <article class="pill-card">
+            <span id="mood-label">Store Mood</span>
+            <strong id="mood-display">Cozy</strong>
+            <small id="mood-detail">Clean and calm</small>
+          </article>
+          <article class="pill-card">
+            <span id="language-label">Language</span>
+            <select id="language-select" aria-label="Language selector">
+              <option value="en">English</option>
+              <option value="zh">中文</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="pt">Português</option>
+              <option value="it">Italiano</option>
+              <option value="ru">Русский</option>
+              <option value="ar">العربية</option>
+              <option value="hi">हिन्दी</option>
+              <option value="vi">Tiếng Việt</option>
+              <option value="th">ไทย</option>
+              <option value="id">Bahasa Indonesia</option>
+            </select>
+          </article>
+        </div>
+      </header>
+
+      <main class="layout-grid">
+        <aside class="panel left-column">
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" id="finance-eyebrow">Finance</p>
+                <h2 id="store-summary-title">Store Summary</h2>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card">
+                <span id="sales-label">Today's Sales</span>
+                <strong id="sales-display">$0</strong>
+              </article>
+              <article class="stat-card">
+                <span id="costs-label">Today's Costs</span>
+                <strong id="costs-display">$0</strong>
+              </article>
+              <article class="stat-card">
+                <span id="cleanliness-label">Cleanliness</span>
+                <strong id="cleanliness-display">0%</strong>
+              </article>
+              <article class="stat-card">
+                <span id="customers-label">Customers</span>
+                <strong id="customers-display">0</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" id="operations-eyebrow">Operations</p>
+                <h2 id="shelves-title">Shelves</h2>
+              </div>
+            </div>
+            <div id="inventory-list" class="inventory-list"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" id="bills-eyebrow">Bills</p>
+                <h2 id="bills-title">Recurring Expenses</h2>
+              </div>
+            </div>
+            <div id="bills-list" class="bill-list"></div>
+          </section>
+        </aside>
+
+        <section class="center-column">
+          <section class="panel scene-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" id="store-floor-eyebrow">Store Floor</p>
+                <h2 id="live-view-title">3D Live View</h2>
+                <p class="support-copy" id="live-view-copy">
+                  Employees automatically clean, restock, and cashier inside a live 3D isometric store.
+                </p>
+              </div>
+              <div class="legend">
+                <span><i class="dot employee-dot"></i><span id="legend-employee">Employee</span></span>
+                <span><i class="dot customer-dot"></i><span id="legend-customer">Customer</span></span>
+                <span><i class="dot dirty-dot"></i><span id="legend-mess">Mess</span></span>
+              </div>
+            </div>
+
+            <canvas id="store-canvas" width="960" height="620" aria-label="3D store simulation"></canvas>
+
+            <div class="scene-footer">
+              <div class="hint-card">
+                <span id="active-shift-label">Active Shift</span>
+                <strong id="shift-display">Day Shift</strong>
+              </div>
+              <div class="hint-card">
+                <span id="queue-label">Queue</span>
+                <strong id="queue-display">0 waiting</strong>
+              </div>
+              <div class="hint-card">
+                <span id="open-role-label">Open Role</span>
+                <strong id="selected-slot-display">Select an empty slot</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" id="activity-eyebrow">Activity</p>
+                <h2 id="manager-log-title">Manager Log</h2>
+              </div>
+            </div>
+            <div id="event-log" class="event-log"></div>
+          </section>
+        </section>
+
+        <aside class="panel right-column">
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" id="staff-eyebrow">Staff</p>
+                <h2 id="shift-roster-title">Shift Roster</h2>
+              </div>
+            </div>
+            <div id="roster-list" class="roster-list"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" id="hiring-eyebrow">Hiring</p>
+                <h2 id="candidates-title">Candidates</h2>
+                <p class="support-copy" id="candidates-copy">
+                  Pick one candidate at a time for the selected empty slot.
+                </p>
+              </div>
+              <button id="refresh-candidates-button" class="secondary-button" type="button">New Candidates</button>
+            </div>
+            <div id="candidate-list" class="candidate-list"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

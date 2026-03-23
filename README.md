@@ -1,67 +1,46 @@
-# ForgeFlow Quotes
+# ForgePath CAM
 
-ForgeFlow Quotes is a machine shop estimating MVP designed for two phases:
+ForgePath CAM is a small Node.js web app that accepts a STEP (`.stp` / `.step`) file and generates a simple NC program from the model envelope.
 
-1. Start with a rules-based estimator for uploaded STP files, material, and quantity.
-2. Collect real-world machining records so a trained model can replace or augment the estimator later.
+The app is intentionally lightweight:
 
-## What the app includes
+- It extracts `CARTESIAN_POINT` data from the STEP file.
+- It builds a simple XY envelope and Z depth in millimeters.
+- It generates either a raster pocket path or a rectangular contour path.
+- It stores recent jobs and lets you download the generated `.nc` file.
 
-- Customer landing page with instant estimate preview.
-- Customer signup/login and account page.
-- Customer quote request submission with uploaded STP file.
-- Admin-only dashboard.
-- Admin training-data intake with STP file, material, quantity, actual price, machine type, and notes.
-- Local JSON storage so the workflow works without a database.
-- Estimator service isolated in `lib/estimator.js` so a trained model can be plugged in later.
+This is not a full CAM kernel. It does not understand machining features, fixtures, cutter compensation, or collision checking. Treat the output as a prototype starting point and verify it in simulation before using it on a machine.
 
-## Seed admin login
-
-- Email: `admin@machineshop.local`
-- Password: `admin123`
-
-## Run the app
+## Run
 
 ```bash
-node server.js
+npm start
 ```
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-## Data storage
+## Routes
 
-- App data: `data/db.json`
-- Uploaded files: `uploads/`
+- `GET /` - web UI
+- `GET /api/jobs` - recent jobs
+- `POST /api/jobs` - upload STEP + generate NC
+- `GET /api/jobs/:id` - fetch one stored job
+- `GET /api/jobs/:id/download.nc` - download generated NC
 
-## Future model integration
+## Storage
 
-Today the app calls `estimateQuote()` in `lib/estimator.js`.
+- Generated uploads and NC files: `uploads/`
+- Recent job metadata: `data/cam-jobs.json`
 
-When your trained model is ready, replace that function with one that:
+## Environment
 
-- Parses STP-derived features.
-- Uses historical jobs in `trainingRecords`.
-- Returns the same response shape used by the UI.
+- `PORT` - HTTP port, default `3000`
+- `STORAGE_ROOT` - root directory for `data/` and `uploads/`, default current working directory
 
-## Cloud deployment
+## Technical Notes
 
-This repo is now ready for container-based deployment.
-
-### Option 1: Render
-
-1. Push this repo to GitHub.
-2. In Render, create a new Blueprint instance from the repo.
-3. Render will detect `render.yaml` and build from `Dockerfile`.
-4. The blueprint mounts a persistent disk at `/var/forgeflow` so training data and uploads survive restarts.
-5. After deploy, open the generated Render URL.
-
-### Option 2: Any container host
-
-Build and run:
-
-```bash
-docker build -t forgeflow-quotes .
-docker run -p 3000:3000 forgeflow-quotes
-```
-
-Suitable targets include Render, Railway, Fly.io, Azure Container Apps, AWS App Runner, and any VPS with Docker.
+- STEP units are converted to millimeters when possible.
+- Work origin is defined as:
+  - `X0 / Y0`: model minimum X and Y
+  - `Z0`: model top surface
+- Toolpath generation is bounding-box based, not feature aware.

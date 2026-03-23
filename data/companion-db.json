@@ -1,0 +1,59 @@
+{
+  "profile": {
+    "nickname": "旅人",
+    "resonance": "知心搭档"
+  },
+  "mood": {
+    "key": "gentle",
+    "label": "温柔待机",
+    "meter": 68
+  },
+  "stats": {
+    "bond": 25,
+    "streak": 1,
+    "lastChatDate": "2026-03-19",
+    "lastMessageAt": "2026-03-20T04:26:00.887Z"
+  },
+  "memories": [
+    {
+      "id": "memory-1773980760908-lvgbt4",
+      "title": "你的近况",
+      "detail": "你提到发生的事。",
+      "category": "status",
+      "createdAt": "2026-03-20T04:26:00.908Z"
+    },
+    {
+      "id": "memory-1773980713931-3qa3v4",
+      "title": "陪伴目标",
+      "detail": "你希望这里像一个有二次元氛围、会回应情绪的小空间。",
+      "category": "seed",
+      "createdAt": "2026-03-20T04:25:13.930Z"
+    }
+  ],
+  "conversation": [
+    {
+      "id": "msg-1773980713931-e3gq0l",
+      "role": "assistant",
+      "mode": "daily",
+      "engine": "local",
+      "content": "连接完成。我是星野澪，从现在开始，你可以把想说的话慢慢放过来，我会认真记住。",
+      "createdAt": "2026-03-20T04:25:13.930Z"
+    },
+    {
+      "id": "msg-1773980760908-rgw9x0",
+      "role": "user",
+      "mode": "daily",
+      "engine": "human",
+      "content": "陪我聊聊今天发生的事",
+      "createdAt": "2026-03-20T04:26:00.887Z"
+    },
+    {
+      "id": "msg-1773980760908-jxs866",
+      "role": "assistant",
+      "mode": "daily",
+      "engine": "local",
+      "content": "旅人，我在，信号很稳。 关于“陪我聊聊今天发生的事”，我已经把注意力放过来了。 你可以想到哪里说到哪里，不需要把每一句都组织得很完整。 还有，陪伴目标这件事我还记着：你希望这里像一个有二次元氛围、会回应情绪的小空间。 再告诉我一点后续，我会接着听。",
+      "createdAt": "2026-03-20T04:26:00.887Z"
+    }
+  ]
+}

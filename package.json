@@ -1,9 +1,10 @@
 {
-  "name": "machine-shop-quote-app",
+  "name": "forgepath-cam",
   "version": "1.0.0",
-  "description": "Machine shop estimating MVP with admin training data intake and customer quote requests.",
+  "description": "STEP upload to simple NC generator web app.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   }
 }

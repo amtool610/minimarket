@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: forgeflow-quotes
+    name: forgepath-cam
     runtime: docker
     plan: starter
     autoDeploy: true

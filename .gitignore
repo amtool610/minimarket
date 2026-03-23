@@ -1,4 +1,5 @@
 data/db.json
+data/cam-jobs.json
 uploads/*
 !uploads/.gitkeep
 node_modules/
